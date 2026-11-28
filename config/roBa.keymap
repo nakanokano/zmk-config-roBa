@@ -19,7 +19,6 @@
     //         <&kp LEFT_ARROW>,
     //         <&kp UP_ARROW>,
     //         <&kp DOWN_ARROW>;
-
     //     tick = <10>;
     //     wait-ms = <5>;
     //     tap-ms = <5>;
@@ -81,21 +80,21 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R                        &kp T                                                          &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp COLON                          &kp SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 INT_HENKAN  &lt 2 SPACE  &lt_to_layer_0 3 INT_MUHENKAN      &kp BACKSPACE  &lt 1 ENTER                             &kp DEL
+&kp Q             &kp W         &kp E         &kp R             &kp T                                          &kp Y        &kp U  &lt 5 I    &kp O    &kp P
+&kp A             &kp S         &kp D         &kp F             &kp G        &kp LS(LG(S))      &kp TAB        &kp H        &kp J  &kp K      &kp L    &kp MINUS
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V             &kp B        &kp DELETE         &kp BACKSPACE  &kp N        &kp M  &kp COMMA  &kp DOT  &kp TILDE
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 LANGUAGE_5  &lt 1 SPACE  &lt 3 DELETE       &kp BACKSPACE  &lt 2 ENTER                             &kp ESC
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
         };
 
-        FUNCTION {
+        ARROW_FUNCTION {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                       &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
-&trans  &trans  &trans  &trans  &trans  &trans      &kp F13  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
-&trans  &trans  &trans  &trans  &trans  &trans      &trans   &trans  &trans  &trans  &trans  &kp F11
-&trans  &trans  &trans  &trans  &trans  &trans      &trans   &trans                          &kp F12
+&kp ESC         &kp LS(LC(TAB))  &kp UP    &kp LC(TAB)        &trans                               &kp QUESTION  &kp F7  &kp F8  &kp F9  &kp F10
+&kp HOME        &kp LEFT         &kp DOWN  &kp RIGHT          &kp END  &trans      &kp UNDERSCORE  &kp EXCL      &kp F4  &kp F5  &kp F6  &kp F11
+&kp LEFT_SHIFT  &kp LC(PAGE_UP)  &trans    &kp LC(PAGE_DOWN)  &trans   &trans      &kp BACKSLASH   &kp SLASH     &kp F1  &kp F2  &kp F3  &kp F12
+&trans          &trans           &trans    &kp LEFT_ALT       &trans   &trans      &trans          &kp LCTRL                             &kp F13
             >;
         };
 
