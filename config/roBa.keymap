@@ -3,6 +3,30 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
+// Windows Japanese (106/109-key) layout is required on the host.
+// ZMK's built-in symbol names describe US positions; these aliases send JIS positions.
+#define JP_DQUOTE     LS(N2)
+#define JP_EQUAL      LS(MINUS)
+#define JP_TILDE      LS(EQUAL)
+#define JP_UNDER      LS(INT_RO)
+#define JP_BSLASH     INT_RO
+#define JP_LPAR       LS(N8)
+#define JP_RPAR       LS(N9)
+#define JP_ASTERISK   LS(SINGLE_QUOTE)
+#define JP_PLUS       LS(SEMICOLON)
+#define JP_COLON      SINGLE_QUOTE
+#define JP_LBRACKET   RIGHT_BRACKET
+#define JP_RBRACKET   NON_US_HASH
+#define JP_CARET      EQUAL
+#define JP_AMPERSAND  LS(N6)
+#define JP_APOSTROPHE LS(N7)
+#define JP_LBRACE     LS(RIGHT_BRACKET)
+#define JP_RBRACE     LS(NON_US_HASH)
+#define JP_PIPE       LS(INT_YEN)
+#define JP_GRAVE      LS(LEFT_BRACKET)
+#define JP_AT         LEFT_BRACKET
+
+
 &mt {
     flavor = "balanced";
     quick-tap-ms = <0>;
@@ -40,12 +64,12 @@
         };
 
         double_quotation {
-            bindings = <&kp DOUBLE_QUOTES>;
+            bindings = <&kp JP_DQUOTE>;
             key-positions = <20 21>;
         };
 
         eq {
-            bindings = <&kp EQUAL>;
+            bindings = <&kp JP_EQUAL>;
             key-positions = <24 25>;
         };
     };
@@ -92,8 +116,8 @@
             bindings = <
 &kp Q             &kp W         &kp E         &kp R        &kp T                                                   &kp Y        &kp U  &lt 5 I    &kp O    &kp P
 &kp A             &kp S         &kp D         &kp F        &kp G        &kp LS(LG(S))        &kp TAB               &kp H        &kp J  &kp K      &kp L    &kp MINUS
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V        &kp B        &kp DELETE           &kp BACKSPACE         &kp N        &kp M  &kp COMMA  &kp DOT  &kp TILDE
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 LANG1  &lt 1 LANG2  &mt LCTRL SPACE      &mt LEFT_SHIFT ENTER  &lt 2 ENTER                             &kp ESC
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V        &kp B        &kp DELETE           &kp BACKSPACE         &kp N        &kp M  &kp COMMA  &kp DOT  &kp JP_TILDE
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 INT_HENKAN  &lt 1 INT_MUHENKAN  &mt LCTRL SPACE      &mt LEFT_SHIFT ENTER  &lt 2 ENTER                             &kp ESC
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
@@ -102,18 +126,18 @@
         ARROW_FUNCTION {
             bindings = <
 &kp ESC         &kp LS(LC(TAB))  &kp UP    &kp LC(TAB)    &trans                               &kp QUESTION  &kp F7  &kp F8  &kp F9  &kp F10
-&kp HOME        &kp LEFT         &kp DOWN  &kp RIGHT      &kp END  &trans      &kp UNDERSCORE  &kp EXCL      &kp F4  &kp F5  &kp F6  &kp F11
-&kp LEFT_SHIFT  &kp PAGE_UP      &trans    &kp PAGE_DOWN  &trans   &trans      &kp BACKSLASH   &kp SLASH     &kp F1  &kp F2  &kp F3  &kp F12
+&kp HOME        &kp LEFT         &kp DOWN  &kp RIGHT      &kp END  &trans      &kp JP_UNDER  &kp EXCL      &kp F4  &kp F5  &kp F6  &kp F11
+&kp LEFT_SHIFT  &kp PAGE_UP      &trans    &kp PAGE_DOWN  &trans   &trans      &kp JP_BSLASH   &kp SLASH     &kp F1  &kp F2  &kp F3  &kp F12
 &trans          &trans           &trans    &kp LEFT_ALT   &trans   &trans      &kp LEFT_SHIFT  &kp LCTRL                             &kp F13
             >;
         };
 
         NUM {
             bindings = <
-&kp DOLLAR     &kp LESS_THAN      &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS                                              &kp ASTERISK  &kp N7        &kp N8        &kp N9        &kp PLUS
-&kp PERCENT    &kp COLON          &kp SEMICOLON     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp LC(LA(KP_NUMBER_0))      &kp CARET      &kp SLASH     &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp MINUS
-&kp AMPERSAND  &kp DOUBLE_QUOTES  &kp APOSTROPHE    &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DELETE                   &kp BACKSPACE  &kp N0        &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp EQUAL
-&kp PIPE       &kp GRAVE          &kp AT_SIGN       &trans                &kp LEFT_SHIFT         &kp LCTRL                    &trans         &trans                                                  &to 3
+&kp DOLLAR     &kp LESS_THAN      &kp GREATER_THAN  &kp JP_LPAR  &kp JP_RPAR                                              &kp JP_ASTERISK  &kp N7        &kp N8        &kp N9        &kp JP_PLUS
+&kp PERCENT    &kp JP_COLON          &kp SEMICOLON     &kp JP_LBRACKET      &kp JP_RBRACKET      &kp LC(LA(KP_NUMBER_0))      &kp JP_CARET      &kp SLASH     &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp MINUS
+&kp JP_AMPERSAND  &kp JP_DQUOTE  &kp JP_APOSTROPHE    &kp JP_LBRACE        &kp JP_RBRACE        &kp DELETE                   &kp BACKSPACE  &kp N0        &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp JP_EQUAL
+&kp JP_PIPE       &kp JP_GRAVE          &kp JP_AT       &trans                &kp LEFT_SHIFT         &kp LCTRL                    &trans         &trans                                                  &to 3
             >;
         };
 
@@ -146,10 +170,11 @@
             >;
         };
 
+        // Hold the IME-on thumb key: A = Caps Lock toggle; S = IME toggle (JIS).
         layer_6 {
             bindings = <
 &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans          &trans        &trans        &trans        &trans        &trans      &trans       &trans        &trans        &trans        &trans        &trans
+&kp LS(CAPSLOCK) &kp GRAVE     &trans        &trans        &trans        &trans      &trans       &trans        &trans        &trans        &trans        &trans
 &bt BT_CLR      &trans        &trans        &trans        &trans        &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
 &bt BT_CLR_ALL  &trans        &trans        &trans        &trans        &trans      &trans       &trans                                                  &bt BT_CLR_ALL
             >;
