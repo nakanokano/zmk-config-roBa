@@ -59,7 +59,7 @@
         };
 
         muhennkann {
-            bindings = <&to_layer_0 LC(CAPSLOCK)>;
+            bindings = <&to_layer_0 INT_MUHENKAN>;
             layers = <0 1 2 4 5 6>;
             key-positions = <11 10>;
         };
@@ -123,7 +123,7 @@
 &kp Q             &kp W         &kp E         &kp R        &kp T                                                   &kp Y        &kp U  &lt 5 I    &kp O    &kp P
 &kp A             &kp S         &kp D         &kp F        &kp G        &kp LS(LG(S))        &kp TAB               &kp H        &kp J  &kp K      &kp L    &kp MINUS
 &mt LEFT_SHIFT Z  &kp X         &kp C         &kp V        &kp B        &kp DELETE           &kp BACKSPACE         &kp N        &kp M  &kp COMMA  &kp DOT  &kp JP_TILDE
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 LC(CAPSLOCK)  &lt 1 LS(CAPSLOCK)  &mt LCTRL SPACE      &mt LEFT_SHIFT ENTER  &lt 2 ENTER                             &kp ESC
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 INT_MUHENKAN  &lt 1 INT_HENKAN  &mt LCTRL SPACE      &mt LEFT_SHIFT ENTER  &lt 2 ENTER                             &kp ESC
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
@@ -177,7 +177,7 @@
         };
 
         // Hold the English thumb key: J = -50, K = +50, L = reset (600).
-        // IME: Ctrl+CapsLock = English; Shift+CapsLock = Japanese hiragana.
+        // Microsoft IME settings: Muhenkan = IME off; Henkan = IME on.
         layer_6 {
             bindings = <
 &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
