@@ -34,11 +34,6 @@
             key-positions = <11 12>;
         };
 
-        shift_tab {
-            bindings = <&kp LS(TAB)>;
-            key-positions = <12 13>;
-        };
-
         muhennkann {
             bindings = <&to_layer_0 INT_MUHENKAN>;
             key-positions = <11 10>;
@@ -95,10 +90,10 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R        &kp T                                                   &kp Y   &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F        &kp G        &kp LS(LG(S))        &kp TAB               &kp H   &kp J  &kp K      &kp L    &kp MINUS
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V        &kp B        &kp DELETE           &kp BACKSPACE         &kp N   &kp M  &kp COMMA  &kp DOT  &kp TILDE
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 LANG1  &lt 1 LANG2  &mt LCTRL SPACE      &mt LEFT_SHIFT ENTER  &tog 2                             &kp ESC
+&kp Q             &kp W         &kp E         &kp R        &kp T                                                   &kp Y        &kp U  &lt 5 I    &kp O    &kp P
+&kp A             &kp S         &kp D         &kp F        &kp G        &kp LS(LG(S))        &kp TAB               &kp H        &kp J  &kp K      &kp L    &kp MINUS
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V        &kp B        &kp DELETE           &kp BACKSPACE         &kp N        &kp M  &kp COMMA  &kp DOT  &kp TILDE
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt 6 LANG1  &lt 1 LANG2  &mt LCTRL SPACE      &mt LEFT_SHIFT ENTER  &lt 2 ENTER                             &kp ESC
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
@@ -118,7 +113,7 @@
 &kp DOLLAR     &kp LESS_THAN      &kp GREATER_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS                                              &kp ASTERISK  &kp N7        &kp N8        &kp N9        &kp PLUS
 &kp PERCENT    &kp COLON          &kp SEMICOLON     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp LC(LA(KP_NUMBER_0))      &kp CARET      &kp SLASH     &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp MINUS
 &kp AMPERSAND  &kp DOUBLE_QUOTES  &kp APOSTROPHE    &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DELETE                   &kp BACKSPACE  &kp N0        &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp EQUAL
-&kp PIPE       &kp GRAVE          &kp AT_SIGN       &trans                &kp LEFT_SHIFT         &kp LCTRL                    &to 3          &trans                                                  &none
+&kp PIPE       &kp GRAVE          &kp AT_SIGN       &trans                &kp LEFT_SHIFT         &kp LCTRL                    &trans         &trans                                                  &to 3
             >;
         };
 
