@@ -1,0 +1,39 @@
+name: Test scroll inertia
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  scroll-inertia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read pinned driver revision
+        id: driver-ref
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          revision = re.search(r'name: zmk-pmw3610-driver[\s\S]*?revision: ([a-f0-9]+)', Path('config/west.yml').read_text()).group(1)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('revision=' + revision + '\n')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: nakanokano/zmk-pmw3610-driver
+          ref: ${{ steps.driver-ref.outputs.revision }}
+          path: driver
+      - name: Test actual driver inertia with native stubs and UBSan
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          src = Path('driver/src/pmw3610.c').read_text()
+          a = src.index('#define ROBA_INERTIA_PERIOD_MS')
+          b = src.index('static int pmw3610_report_data(', a)
+          prefix = "#include <assert.h>\n#include <stdbool.h>\n#include <stdint.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define CONFIG_PMW3610_SCROLL_TICK 24\n#define CONFIG_PMW3610_POLLING_RATE_125_SW 1\n#define MIN(a,b) ((a)<(b)?(a):(b))\n#define CLAMP(x,a,b) ((x)<(a)?(a):((x)>(b)?(b):(x)))\n#define K_MSEC(x) (x)\n#define K_NO_WAIT 0\n#define INPUT_REL_WHEEL 1\n#define INPUT_REL_HWHEEL 2\n#define PMW3610_SCROLL_X_NEGATIVE -1\n#define PMW3610_SCROLL_X_POSITIVE 1\n#define PMW3610_SCROLL_Y_NEGATIVE -1\n#define PMW3610_SCROLL_Y_POSITIVE 1\n#define ZMK_EV_EVENT_BUBBLE 0\n#define ZMK_LISTENER(a,b)\n#define ZMK_SUBSCRIPTION(a,b)\ntypedef int atomic_t;\ntypedef int atomic_val_t;\ntypedef int zmk_event_t;\nstruct k_work { int unused; };\nstruct k_work_delayable { int unused; };\n#define K_WORK_DELAYABLE_DEFINE(name,fn) struct k_work_delayable name\nstruct pixart_data { int scroll_delta_x,scroll_delta_y,ball_action_delta_x,ball_action_delta_y; int64_t last_poll_time; int16_t last_x,last_y; };\nstruct pixart_config { size_t scroll_layers_len; int32_t *scroll_layers; };\nstruct device { const void *config; void *data; };\nstatic int highest=5, vertical,horizontal,schedules;\nstatic int64_t fake_now;\nstatic int32_t pointer_remainder_x,pointer_remainder_y;\nstatic int atomic_get(const atomic_t *p) { return *p; }\nstatic void atomic_set(atomic_t *p,int x) { *p=x; }\nstatic void atomic_inc(atomic_t *p) { ++*p; }\nstatic int zmk_keymap_highest_layer_active(void) { return highest; }\nstatic int64_t k_uptime_get(void) { return fake_now; }\nstatic int k_work_cancel_delayable(struct k_work_delayable *w) { schedules=0; return 0; }\nstatic int k_work_reschedule(struct k_work_delayable *w,int64_t delay) { schedules=1; return 0; }\nstatic int input_report_rel(const struct device *d,int code,int value,bool sync,int wait) { if(code==INPUT_REL_WHEEL) vertical+=value; else horizontal+=value; return 0; }\n"
+          main = "\nstatic int32_t scroll_layers[]={5};\nstatic struct pixart_config cfg={1,scroll_layers};\nstatic struct pixart_data sensor;\nstatic struct device dev={&cfg,&sensor};\nstatic void fixture(void) {\n    memset(&sensor,0,sizeof(sensor)); highest=5; vertical=horizontal=0;\n    roba_scroll_dev=&dev; atomic_set(&roba_scroll_enabled,1);\n    atomic_inc(&roba_motion_epoch); roba_reset_motion(&dev); fake_now=100;\n}\nstatic void flick(bool x) {\n    roba_observe_scroll(x?48:0,x?0:48,100);\n    roba_observe_scroll(x?48:0,x?0:48,116);\n    assert(roba_inertia.armed);\n}\nint main(void) {\n    fixture(); for(int i=0;i<8;i++) roba_observe_scroll(0,1,100+16*i);\n    assert(!roba_inertia.armed && !schedules); puts(\"PASS: fine motion does not arm inertia\");\n    fixture(); flick(false); fake_now=176; int n=0;\n    while(roba_inertia.armed && n<100) { roba_inertia_work_handler(NULL); fake_now+=16; n++; }\n    assert(!roba_inertia.armed && n<=77 && vertical<-10 && vertical>-100 && horizontal==0);\n    puts(\"PASS: fast vertical flick decays and stops within 1.2 seconds\");\n    fixture(); flick(true); fake_now=176; roba_inertia_work_handler(NULL);\n    assert(horizontal<0 && vertical==0); puts(\"PASS: horizontal tail uses horizontal wheel\");\n    fixture(); flick(false); fake_now=176; roba_inertia_work_handler(NULL); int before=vertical;\n    assert(roba_observe_scroll(0,-1,180)); fake_now=260; roba_inertia_work_handler(NULL);\n    assert(!roba_inertia.armed && vertical==before); puts(\"PASS: reverse motion cancels old tail\");\n    fixture(); flick(false); sensor.last_x=123; sensor.last_y=456; sensor.last_poll_time=110;\n    sensor.scroll_delta_y=23; pointer_remainder_x=42; highest=0; roba_scroll_layer_listener(NULL);\n    assert(!schedules && !atomic_get(&roba_scroll_enabled)); fake_now=300; roba_inertia_work_handler(NULL);\n    assert(vertical==0 && sensor.last_x==0 && sensor.last_y==0 && sensor.last_poll_time==0 && sensor.scroll_delta_y==0 && pointer_remainder_x==0);\n    puts(\"PASS: key release cancels queued output and flushes pending motion\");\n    fixture(); flick(false); highest=0; roba_scroll_layer_listener(NULL); highest=5; roba_scroll_layer_listener(NULL);\n    fake_now=300; roba_inertia_work_handler(NULL); assert(!roba_inertia.armed && vertical==0);\n    puts(\"PASS: exit and immediate re-entry cannot resume stale inertia\");\n    fixture(); roba_observe_scroll(0,48,100); assert(!roba_inertia.armed);\n    puts(\"PASS: a single accidental sample cannot start a tail\");\n    return 0;\n}\n"
+          Path('/tmp/scroll_inertia_test.c').write_text(prefix + src[a:b] + main)
+          subprocess.run(['gcc','-std=c11','-Wall','-Wextra','-Wno-unused-parameter','-fsanitize=undefined','-fno-sanitize-recover=all','/tmp/scroll_inertia_test.c','-o','/tmp/scroll_inertia_test'],check=True)
+          subprocess.run(['/tmp/scroll_inertia_test'],check=True)
+          
+          PY
