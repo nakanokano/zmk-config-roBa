@@ -11,6 +11,6 @@ manifest:
       import: app/west.yml
     - name: zmk-pmw3610-driver
       remote: nakanokano
-      revision: 11eee55f89ac300a6f7283de064da37e8da963da
+      revision: 99fa0097cbc66806244128263064a44adb981add
   self:
     path: config
