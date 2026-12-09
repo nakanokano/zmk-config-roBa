@@ -140,6 +140,11 @@
             #binding-cells = <1>;
         };
 
+        mouse_timeout: mouse_timeout {
+            compatible = "roba,behavior-mouse-timeout";
+            #binding-cells = <1>;
+        };
+
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
             label = "LAYER_TAP_TO_0";
@@ -211,13 +216,14 @@
             >;
         };
 
-        // Hold the English thumb key: J = -50, K = +50, L = reset (600).
+        // Hold English thumb: D=-50ms, F=+50ms, G=500ms reset (mouse idle timeout).
+        // J=-50, K=+50, L=600 reset (pointer sensitivity).
         // Microsoft IME settings: Muhenkan = IME off; Henkan = IME on.
 
         layer_6 {
             bindings = <
 &bt BT_SEL 0      &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                           &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4
-&kp LS(CAPSLOCK)  &kp GRAVE     &trans        &trans        &trans        &trans      &trans       &trans        &pointer_cpi 0  &pointer_cpi 1  &pointer_cpi 2  &trans
+&kp LS(CAPSLOCK)  &kp GRAVE     &mouse_timeout 0  &mouse_timeout 1  &mouse_timeout 2        &trans      &trans       &trans        &pointer_cpi 0  &pointer_cpi 1  &pointer_cpi 2  &trans
 &bt BT_CLR        &trans        &trans        &trans        &trans        &trans      &bootloader  &trans        &trans          &trans          &trans          &bt BT_CLR
 &bt BT_CLR_ALL    &trans        &trans        &trans        &trans        &trans      &trans       &trans                                                        &bt BT_CLR_ALL
             >;
